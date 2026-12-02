@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve("dist");
 const PORT = Number(process.env.PORT ?? 8080);
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".ics": "text/calendar; charset=utf-8", ".map": "application/json" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".pdf": "application/pdf", ".css": "text/css", ".json": "application/json", ".ics": "text/calendar; charset=utf-8", ".map": "application/json" };
 
 http
   .createServer((req, res) => {

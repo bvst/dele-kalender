@@ -12,7 +12,7 @@
     <div class="alert warn">Dette er en prototype. Kalendere du lager her lagres bare i din nettleser.</div>
 
     <h1>Lag en kalender fra en plan</h1>
-    <p class="lead">Last opp årsplan, merkedager eller avdelingsplan som PDF. Du får se alle hendelsene og kan rette dem før du publiserer en kalender som foreldrene kan abonnere på.</p>
+    <p class="lead">Last opp årsplan, merkedager eller avdelingsplan som PDF. Du får se alle hendelsene og kan rette dem før du publiserer en kalender som foreldrene kan abonnere på. PDF-en leses i nettleseren din og sendes ikke noe sted.</p>
 
     <form id="form" class="card">
       <div class="field">
@@ -27,20 +27,15 @@
         <input id="navn" type="text" placeholder="F.eks. «Merkedager 2026–27» eller «Avdeling Furuskauen»">
       </div>
       <div class="field">
-        <label for="hint">Noe vi bør vite om planen? <span class="hint">(valgfritt)</span></label>
-        <input id="hint" type="text" placeholder="F.eks. «Gjelder bare avdeling Furuskauen» eller «Barnehageåret 2026–2027»">
-      </div>
-      <div class="field">
-        <label for="apikey">API-nøkkel for Claude</label>
-        <input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…">
-        <span class="hint">Trengs bare for å lese egne PDF-er. Nøkkelen sendes rett fra nettleseren din til Anthropic, og blir glemt når du lukker fanen. Bruk en egen nøkkel med lav kostnadsgrense.</span>
+        <label for="aar">Barnehageår <span class="hint">(finnes vanligvis automatisk i planen)</span></label>
+        <select id="aar"></select>
       </div>
       <div id="error" class="alert error hidden" role="alert"></div>
       <div class="row" style="align-items:center">
         <div style="flex:0 0 auto"><button id="submit" type="submit">Les planen</button></div>
         <div style="flex:0 0 auto"><button id="demo" type="button" class="secondary">Prøv med eksempelplanen</button></div>
       </div>
-      <p id="working" class="alert ok hidden" aria-live="polite">⏳ Leser planen … dette tar vanligvis under et minutt.</p>
+      <p id="working" class="alert ok hidden" aria-live="polite">⏳ Leser planen …</p>
     </form>
 
     <section class="card">

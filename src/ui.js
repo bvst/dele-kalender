@@ -23,15 +23,6 @@ export function downloadFile(filename, content, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function fileToBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result).split(",")[1]);
-    reader.onerror = () => reject(new Error("Klarte ikke å lese filen."));
-    reader.readAsDataURL(file);
-  });
-}
-
 export function filnavn(navn) {
   const base = navn
     .toLowerCase()

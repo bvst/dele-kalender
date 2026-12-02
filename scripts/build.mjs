@@ -27,6 +27,11 @@ await build({
 
 fs.cpSync("site", OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
+// pdf.js trenger en egen «worker»-fil ved siden av koden
+fs.copyFileSync("node_modules/pdfjs-dist/build/pdf.worker.min.mjs", path.join(OUT, "assets", "pdf.worker.min.mjs"));
+// Eksempelplanen, så «Prøv med eksempelplanen» leser en ekte PDF
+fs.mkdirSync(path.join(OUT, "eksempel"), { recursive: true });
+fs.copyFileSync("fixtures/merkedager-2026-27.pdf", path.join(OUT, "eksempel", "merkedager-2026-27.pdf"));
 
 // Kalendere som publiseres sammen med nettsiden
 const PUBLISERTE = [

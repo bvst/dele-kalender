@@ -4,7 +4,8 @@
   "description": "Prototype: gjør barnehageplaner (PDF) om til kalendere foreldre kan abonnere på",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "start": "node scripts/build.mjs && node scripts/serve.mjs"
+    "start": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -15,8 +16,7 @@
   },
   "homepage": "https://github.com/bvst/dele-kalender#readme",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.16.0",
-    "zod": "^4.6.7"
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
