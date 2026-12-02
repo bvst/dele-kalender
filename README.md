@@ -53,6 +53,7 @@ Prototypen trenger en liten server (eller serverløs funksjon) for å:
 | `src/parser/datotekst.js` | Tolker norske datouttrykk |
 | `src/parser/les-pdf.js` | Leser PDF i nettleseren med pdf.js |
 | `test/` | Tester, bl.a. at alle 36 hendelsene i eksempelplanen blir riktige |
+| `scripts/lag-eksempel-pdf.cjs` | Lager eksempel-PDF-en (uten logo) som testene og demoen bruker |
 | `src/normalize.js` | Gjør om uker/perioder til datoer og legger på advarsler |
 | `src/ics.js` | Lager iCalendar-fil (Europe/Oslo, heldags- og klokkeslett-hendelser) |
 | `src/pages/` | Kode for sidene: opplasting, kontroll, foreldreside |
