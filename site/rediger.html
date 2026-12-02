@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontroller hendelser – Barnehagekalender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><div class="inner"><a href="./">← Barnehagekalender</a></div></header>
+  <main>
+    <div id="notFound" class="alert error hidden">Fant ikke kalenderen. Den kan ha blitt slettet, eller den ble laget i en annen nettleser.</div>
+    <div id="app" class="hidden">
+      <h1>Kontroller hendelsene</h1>
+      <p class="lead" id="kilde"></p>
+
+      <div class="card">
+        <div class="field">
+          <label for="navn">Navn på kalenderen</label>
+          <input id="navn" type="text">
+        </div>
+        <div class="field">
+          <label for="beskrivelse">Beskrivelse for foreldre <span class="hint">(valgfritt)</span></label>
+          <input id="beskrivelse" type="text" placeholder="F.eks. «Viktige datoer for hele barnehagen»">
+        </div>
+      </div>
+
+      <div id="summary" class="alert warn hidden"></div>
+
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" class="secondary" data-filter="alle">Alle</button>
+        <button type="button" class="secondary" data-filter="sjekk">Må sjekkes</button>
+        <button type="button" class="secondary" data-filter="av">Ikke med i kalenderen</button>
+      </div>
+
+      <div id="events"></div>
+      <button type="button" id="add" class="secondary">+ Legg til hendelse</button>
+
+      <div id="error" class="alert error hidden" role="alert"></div>
+      <div id="saved" class="alert ok hidden" aria-live="polite"></div>
+
+      <div class="toolbar">
+        <button type="button" id="save" class="secondary">Lagre utkast</button>
+        <button type="button" id="publish">Publiser for foreldre</button>
+        <button type="button" id="download" class="secondary">Last ned .ics</button>
+        <button type="button" id="delete" class="danger">Slett kalender</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="assets/rediger.js"></script>
+</body>
+</html>

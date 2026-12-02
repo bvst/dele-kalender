@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barnehagekalender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><div class="inner"><span>📅 Barnehagekalender</span></div></header>
+  <main>
+    <div id="error" class="alert error hidden"></div>
+    <div id="app" class="hidden">
+      <h1 id="navn"></h1>
+      <p class="lead" id="beskrivelse"></p>
+
+      <section class="card" id="abonner">
+        <h2>Få datoene rett i kalenderen din</h2>
+        <p>Abonner på kalenderen, så kommer alle datoene inn i kalenderen på telefonen din. Endrer barnehagen noe, oppdateres det automatisk.</p>
+        <div class="subscribe">
+          <a class="btn" id="webcal">📱 iPhone / Mac</a>
+          <a class="btn secondary" id="google" target="_blank" rel="noopener">Google-kalender</a>
+          <a class="btn secondary" id="outlook" target="_blank" rel="noopener">Outlook</a>
+        </div>
+        <div class="copy">
+          <input id="url" type="text" readonly aria-label="Kalenderadresse">
+          <button type="button" id="copy" class="secondary">Kopier</button>
+        </div>
+        <details class="help" style="margin-top:12px">
+          <summary>Trenger du hjelp?</summary>
+          <p><strong>iPhone:</strong> Trykk «iPhone / Mac» og velg «Abonner». Kalenderen dukker opp i Kalender-appen.</p>
+          <p><strong>Android / Google:</strong> Trykk «Google-kalender» og velg «Legg til». Det kan ta noen minutter før den vises på telefonen. Hvis den ikke vises: åpne Google Kalender-appen, gå til Innstillinger og slå på synkronisering for kalenderen.</p>
+          <p><strong>Andre kalendere:</strong> Kopier adressen over og velg «Legg til kalender fra internett / URL» i kalenderappen din.</p>
+        </details>
+      </section>
+
+      <section class="card hidden" id="lokal">
+        <h2>Forhåndsvisning</h2>
+        <p>Denne kalenderen er laget i prototypen og ligger bare i din nettleser, så foreldre kan ikke abonnere på den ennå. Du kan laste den ned som en fil og åpne den i en kalenderapp.</p>
+        <button type="button" id="download">Last ned .ics</button>
+        <a class="btn secondary" id="tilbake">Tilbake til redigering</a>
+      </section>
+
+      <div class="legend" id="legend"></div>
+      <div id="tidligereWrap" style="margin-top:16px"><button type="button" class="link" id="visTidligere">Vis tidligere hendelser</button></div>
+      <div id="list"></div>
+      <p class="hint" id="oppdatert" style="margin-top:24px"></p>
+    </div>
+  </main>
+  <script type="module" src="assets/kalender.js"></script>
+</body>
+</html>
