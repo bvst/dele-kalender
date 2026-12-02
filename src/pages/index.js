@@ -1,15 +1,19 @@
-import { $, esc, fileToBase64, showError, EKSEMPEL_SLUG } from "../ui.js";
-import { store, apiKeyStore } from "../store.js";
+import { $, esc, showError, EKSEMPEL_SLUG } from "../ui.js";
+import { store } from "../store.js";
 import { normalizeEvent, sortEvents } from "../normalize.js";
-import { ExtractionError } from "../errors.js";
-import eksempel from "../../fixtures/merkedager-2026-27.json";
+import { BrukerFeil } from "../errors.js";
 
 const fileInput = $("#pdf");
 const drop = $("#drop");
 const errorEl = $("#error");
 
 $("#eksempelLenke").href = `kalender.html?k=${EKSEMPEL_SLUG}`;
-$("#apikey").value = apiKeyStore.get();
+
+// Barnehageår: «Automatisk» eller et valgt år
+const iÅr = new Date().getFullYear();
+$("#aar").innerHTML =
+  '<option value="">Finn automatisk</option>' +
+  [iÅr - 1, iÅr, iÅr + 1].map((å) => `<option value="${å}">${å}–${å + 1}</option>`).join("");
 
 function setFile(file) {
   if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
@@ -51,38 +55,45 @@ function busy(on) {
   $("#working").classList.toggle("hidden", !on);
 }
 
-function opprett(resultat, kildefil) {
+function opprett(plan, kildefil) {
   const kalender = store.create({
-    navn: $("#navn").value.trim() || resultat.kalendernavnForslag || "Barnehagekalender",
+    navn: $("#navn").value.trim() || plan.kalendernavnForslag || "Barnehagekalender",
     kildefil,
-    hendelser: sortEvents(resultat.hendelser.map(normalizeEvent)),
+    hendelser: sortEvents(plan.hendelser.map(normalizeEvent)),
   });
   location.href = `rediger.html?id=${kalender.id}`;
 }
 
-$("#form").addEventListener("submit", async (e) => {
-  e.preventDefault();
+async function les(hentData, kildefil) {
   showError(errorEl, "");
-  const file = fileInput.files[0];
-  if (!file) return showError(errorEl, "Velg en PDF-fil først.");
-  const apiKey = $("#apikey").value.trim();
-  if (!apiKey) return showError(errorEl, "Lim inn en API-nøkkel for å lese egne PDF-er – eller trykk «Prøv med eksempelplanen».");
-  apiKeyStore.set(apiKey);
-
   busy(true);
   try {
-    // Lastes først når den trengs, så siden åpner raskt
-    const { extractEventsFromPdf } = await import("../extract.js");
-    const resultat = await extractEventsFromPdf(await fileToBase64(file), { apiKey, hint: $("#hint").value.trim() });
-    opprett(resultat, file.name);
+    // pdf.js lastes først når den trengs, så siden åpner raskt
+    const { lesPlanFraPdf } = await import("../parser/les-pdf.js");
+    const valgtÅr = $("#aar").value;
+    const plan = await lesPlanFraPdf(await hentData(), { barnehageår: valgtÅr ? +valgtÅr : undefined });
+    opprett(plan, kildefil);
   } catch (err) {
     console.error(err);
-    showError(errorEl, err instanceof ExtractionError ? err.message : "Noe gikk galt under lesingen. Prøv igjen.");
+    showError(errorEl, err instanceof BrukerFeil ? err.message : "Noe gikk galt under lesingen av PDF-en. Prøv igjen.");
     busy(false);
   }
+}
+
+$("#form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const file = fileInput.files[0];
+  if (!file) return showError(errorEl, "Velg en PDF-fil først.");
+  les(async () => new Uint8Array(await file.arrayBuffer()), file.name);
 });
 
-$("#demo").addEventListener("click", () => opprett(eksempel, "Merkedager_26-27.pdf (eksempel)"));
+$("#demo").addEventListener("click", () =>
+  les(async () => {
+    const res = await fetch("eksempel/merkedager-2026-27.pdf");
+    if (!res.ok) throw new BrukerFeil("Fant ikke eksempelplanen.");
+    return new Uint8Array(await res.arrayBuffer());
+  }, "Merkedager_26-27.pdf (eksempel)"),
+);
 
 const list = store.list();
 $("#list").innerHTML = list.length

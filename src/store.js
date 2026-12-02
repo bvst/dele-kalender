@@ -49,9 +49,3 @@ export const store = {
     save(load().filter((k) => k.id !== id));
   },
 };
-
-// API-nøkkelen lagres bare for denne fanen (sessionStorage) og sendes kun til Anthropic.
-export const apiKeyStore = {
-  get: () => sessionStorage.getItem("dele-kalender:apikey") ?? "",
-  set: (v) => (v ? sessionStorage.setItem("dele-kalender:apikey", v) : sessionStorage.removeItem("dele-kalender:apikey")),
-};
